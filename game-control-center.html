@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز التحكم بالألعاب المتقدم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2a2a2a;
+            --light-gray: #3a3a3a;
+            --primary-red: #ff0033;
+            --dark-red: #cc0029;
+            --light-red: #ff3355;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-muted: #888888;
+            --transparent-dark: rgba(10, 10, 10, 0.85);
+            --transparent-red: rgba(255, 0, 51, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-black);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 51, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 51, 0.03) 0%, transparent 20%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--transparent-dark);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--medium-gray);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 0, 51, 0.1);
+            border-bottom: 4px solid var(--primary-red);
+        }
+
+        h1 {
+            color: var(--primary-red);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1100px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .control-panel {
+            background: var(--transparent-dark);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--medium-gray);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-panel {
+            background: var(--transparent-dark);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--medium-gray);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+            max-height: 700px;
+        }
+
+        .panel-title {
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--medium-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title i {
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(30, 30, 30, 0.8);
+            border: 1px solid var(--light-gray);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(255, 0, 51, 0.2);
+        }
+
+        .api-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .api-selector-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .api-btn {
+            background: var(--dark-gray);
+            border: 1px solid var(--medium-gray);
+            border-radius: 10px;
+            padding: 18px 15px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .api-btn:hover {
+            background: var(--medium-gray);
+            border-color: var(--primary-red);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 0, 51, 0.2);
+        }
+
+        .api-btn.active {
+            background: rgba(255, 0, 51, 0.15);
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+        }
+
+        .api-btn i {
+            font-size: 1.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--light-red), var(--primary-red));
+            box-shadow: 0 0 20px rgba(255, 0, 51, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: var(--dark-gray);
+            color: var(--text-secondary);
+            border: 1px solid var(--medium-gray);
+        }
+
+        .btn-secondary:hover {
+            background: var(--medium-gray);
+            border-color: var(--light-gray);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .info-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .info-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-section h3 {
+            color: var(--primary-red);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            background: rgba(30, 30, 30, 0.5);
+            border: 1px solid var(--medium-gray);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .info-value.banned {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        .info-value.active {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .api-response {
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid var(--medium-gray);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .api-response pre {
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .banner-container {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(20, 20, 20, 0.5);
+            border-radius: 10px;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .banner-image {
+            max-width: 100%;
+            border-radius: 10px;
+            border: 2px solid var(--primary-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-banned {
+            background: rgba(255, 0, 51, 0.2);
+            color: var(--primary-red);
+        }
+
+        .status-active {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+
+        .status-loading {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top: 5px solid var(--primary-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--medium-gray);
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-red);
+            background: rgba(255, 0, 51, 0.05);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-red);
+            border-bottom: 3px solid var(--primary-red);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .history-log {
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid var(--medium-gray);
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 30px;
+        }
+
+        .log-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .log-item:last-child {
+            border-bottom: none;
+        }
+
+        .log-time {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .log-success {
+            color: #4CAF50;
+        }
+
+        .log-error {
+            color: var(--primary-red);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--medium-gray);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .main-layout {
+                gap: 20px;
+            }
+            
+            .control-panel, .info-panel {
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> مركز التحكم بالألعاب المتقدم</h1>
+            <p class="subtitle">واجهة متكاملة لاستخراج جميع بيانات اللاعبين والعشائر باستخدام واجهات برمجة التطبيقات المتقدمة</p>
+        </header>
+
+        <div class="main-layout">
+            <!-- لوحة التحكم -->
+            <section class="control-panel">
+                <h2 class="panel-title"><i class="fas fa-sliders-h"></i> لوحة التحكم</h2>
+                
+                <div class="form-group">
+                    <label for="playerId"><i class="fas fa-id-card"></i> معرف اللاعب / العشيرة:</label>
+                    <input type="text" id="playerId" placeholder="أدخل معرف اللاعب أو العشيرة (مثال: 3068347645)">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-cogs"></i> اختر خدمة API:</label>
+                    <div class="api-selector-grid">
+                        <button class="api-btn active" data-api="checkBanned">
+                            <i class="fas fa-ban"></i>
+                            <span>فحص الحظر</span>
+                        </button>
+                        <button class="api-btn" data-api="clanInfo">
+                            <i class="fas fa-users"></i>
+                            <span>معلومات العشيرة</span>
+                        </button>
+                        <button class="api-btn" data-api="spamVip">
+                            <i class="fas fa-bolt"></i>
+                            <span>تفعيل سبام VIP</span>
+                        </button>
+                        <button class="api-btn" data-api="stopSpam">
+                            <i class="fas fa-stop-circle"></i>
+                            <span>إيقاف السبام</span>
+                        </button>
+                        <button class="api-btn" data-api="generateBanner">
+                            <i class="fas fa-image"></i>
+                            <span>إنشاء بانر</span>
+                        </button>
+                        <button class="api-btn" data-api="generateJWT">
+                            <i class="fas fa-key"></i>
+                            <span>إنشاء JWT</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="extraFields" class="form-group">
+                    <!-- حقول إضافية تظهر حسب نوع API -->
+                </div>
+                
+                <div class="button-group">
+                    <button id="runBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> تشغيل API
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <i class="fas fa-eraser"></i> مسح الكل
+                    </button>
+                </div>
+                
+                <div class="history-log" id="apiHistory">
+                    <h4><i class="fas fa-history"></i> سجل الطلبات</h4>
+                    <div id="historyList"></div>
+                </div>
+            </section>
+            
+            <!-- لوحة المعلومات -->
+            <section class="info-panel">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="playerInfo">
+                        <i class="fas fa-user"></i> معلومات اللاعب
+                    </button>
+                    <button class="tab-btn" data-tab="clanInfoTab">
+                        <i class="fas fa-users"></i> معلومات العشيرة
+                    </button>
+                    <button class="tab-btn" data-tab="apiResults">
+                        <i class="fas fa-code"></i> نتائج API
+                    </button>
+                </div>
+                
+                <div id="playerInfo" class="tab-content active">
+                    <div class="loading" id="playerLoading">
+                        <div class="spinner"></div>
+                        <p>جاري تحميل معلومات اللاعب...</p>
+                    </div>
+                    
+                    <div id="playerData" style="display: none;">
+                        <div class="info-section">
+                            <h3><i class="fas fa-id-badge"></i> الحالة الأساسية</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">معرف اللاعب</div>
+                                    <div class="info-value" id="infoPlayerId">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">حالة الحظر</div>
+                                    <div class="info-value" id="infoBannedStatus">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">حالة السبام</div>
+                                    <div class="info-value" id="infoSpamStatus">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">توكن JWT</div>
+                                    <div class="info-value" id="infoJWT">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-section">
+                            <h3><i class="fas fa-shield-alt"></i> معلومات العشيرة</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">معرف العشيرة</div>
+                                    <div class="info-value" id="infoClanId">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">اسم العشيرة</div>
+                                    <div class="info-value" id="infoClanName">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">وصف العشيرة</div>
+                                    <div class="info-value" id="infoClanDescription">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">عدد الأعضاء</div>
+                                    <div class="info-value" id="infoClanMembers">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-section">
+                            <h3><i class="fas fa-chart-line"></i> إحصائيات</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">عدد الطلبات الناجحة</div>
+                                    <div class="info-value" id="infoRequestsCount">0</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">تاريخ آخر طلب</div>
+                                    <div class="info-value" id="infoLastRequest">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">حالة النظام</div>
+                                    <div class="info-value active" id="infoSystemStatus">نشط</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="bannerSection" class="info-section" style="display: none;">
+                            <h3><i class="fas fa-image"></i> بانر اللاعب</h3>
+                            <div class="banner-container">
+                                <img id="playerBanner" class="banner-image" src="" alt="بانر اللاعب">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="clanInfoTab" class="tab-content">
+                    <div class="loading" id="clanLoading">
+                        <div class="spinner"></div>
+                        <p>جاري تحميل معلومات العشيرة...</p>
+                    </div>
+                    
+                    <div id="clanData" style="display: none;">
+                        <!-- سيتم تعبئتها ديناميكياً -->
+                    </div>
+                </div>
+                
+                <div id="apiResults" class="tab-content">
+                    <h3><i class="fas fa-server"></i> ردود API الخام</h3>
+                    <div class="api-response">
+                        <pre id="rawApiResponse">ستظهر هنا ردود API الخام...</pre>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>تم التطوير باستخدام واجهات برمجة التطبيقات المتقدمة | يعمل على جميع الأجهزة</p>
+            <p style="margin-top: 5px; font-size: 0.8rem;">جميع الحقوق محفوظة © 2025 | مركز التحكم بالألعاب المتقدم</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات التطبيق
+        const appState = {
+            currentApi: 'checkBanned',
+            playerId: '',
+            apiHistory: [],
+            successfulRequests: 0
+        };
+
+        // عناصر DOM
+        const apiButtons = document.querySelectorAll('.api-btn');
+        const playerIdInput = document.getElementById('playerId');
+        const runBtn = document.getElementById('runBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const extraFieldsDiv = document.getElementById('extraFields');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const playerDataDiv = document.getElementById('playerData');
+        const playerLoadingDiv = document.getElementById('playerLoading');
+        const clanDataDiv = document.getElementById('clanData');
+        const clanLoadingDiv = document.getElementById('clanLoading');
+        const rawApiResponse = document.getElementById('rawApiResponse');
+        const historyList = document.getElementById('historyList');
+        const bannerSection = document.getElementById('bannerSection');
+        const playerBanner = document.getElementById('playerBanner');
+
+        // عناصر معلومات اللاعب
+        const infoPlayerId = document.getElementById('infoPlayerId');
+        const infoBannedStatus = document.getElementById('infoBannedStatus');
+        const infoSpamStatus = document.getElementById('infoSpamStatus');
+        const infoJWT = document.getElementById('infoJWT');
+        const infoClanId = document.getElementById('infoClanId');
+        const infoClanName = document.getElementById('infoClanName');
+        const infoClanDescription = document.getElementById('infoClanDescription');
+        const infoClanMembers = document.getElementById('infoClanMembers');
+        const infoRequestsCount = document.getElementById('infoRequestsCount');
+        const infoLastRequest = document.getElementById('infoLastRequest');
+        const infoSystemStatus = document.getElementById('infoSystemStatus');
+
+        // تعريف واجهات API
+        const apiConfig = {
+            checkBanned: {
+                name: 'فحص الحظر',
+                url: 'https://amin-team-api.vercel.app/check_banned?player_id=',
+                method: 'GET',
+                description: 'يفحص إذا كان اللاعب محظوراً في النظام'
+            },
+            clanInfo: {
+                name: 'معلومات العشيرة',
+                url: 'https://info-clan-ch9ayfa.up.railway.app/get_clan_info?clan_id=',
+                method: 'GET',
+                description: 'يستخرج جميع معلومات العشيرة'
+            },
+            spamVip: {
+                name: 'تفعيل سبام VIP',
+                url: 'http://78.109.17.4:6709//spam_vip?id=',
+                method: 'GET',
+                description: 'يفعّل نظام سبام طلبات الصداقة اللامحدودة'
+            },
+            stopSpam: {
+                name: 'إيقاف السبام',
+                url: 'http://78.109.17.4:6709//stop?id=',
+                method: 'GET',
+                description: 'يوقف نظام سبام طلبات الصداقة'
+            },
+            generateBanner: {
+                name: 'إنشاء بانر',
+                url: 'https://genb-s1x-aziz.vercel.app/fbnr',
+                method: 'GET',
+                description: 'ينشئ بانراً مخصصاً للاعب',
+                params: {
+                    nickname: '@S1X_DEV',
+                    level: '100',
+                    avatarId: '902000325',
+                    bannerId: '901000136'
+                }
+            },
+            generateJWT: {
+                name: 'إنشاء JWT',
+                url: 'https://steve-jwt-v3.vercel.app/token',
+                method: 'GET',
+                description: 'ينشئ توكن JWT للاعب',
+                params: {
+                    uid: '',
+                    password: ''
+                }
+            }
+        };
+
+        // تهيئة التطبيق
+        function initApp() {
+            setupEventListeners();
+            updateUI();
+        }
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // أزرار اختيار API
+            apiButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    apiButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    appState.currentApi = this.dataset.api;
+                    updateExtraFields();
+                });
+            });
+
+            // زر التشغيل
+            runBtn.addEventListener('click', executeApi);
+
+            // زر المسح
+            clearBtn.addEventListener('click', function() {
+                playerIdInput.value = '';
+                rawApiResponse.textContent = 'ستظهر هنا ردود API الخام...';
+                updateExtraFields();
+                addToHistory('تم مسح جميع الحقول', 'info');
+            });
+
+            // أزرار التبويب
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // إدخال معرف اللاعب
+            playerIdInput.addEventListener('input', function() {
+                appState.playerId = this.value.trim();
+            });
+
+            // السماح بالضغط على Enter
+            playerIdInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') executeApi();
+            });
+        }
+
+        // تحديث الحقول الإضافية بناءً على API المختار
+        function updateExtraFields() {
+            extraFieldsDiv.innerHTML = '';
+            const api = apiConfig[appState.currentApi];
+            
+            if (appState.currentApi === 'generateBanner') {
+                extraFieldsDiv.innerHTML = `
+                    <label for="nickname"><i class="fas fa-user-tag"></i> الاسم المستعار:</label>
+                    <input type="text" id="nickname" placeholder="مثال: @S1X_DEV" value="${api.params.nickname}">
+                    
+                    <label for="level" style="margin-top: 15px;"><i class="fas fa-level-up-alt"></i> المستوى:</label>
+                    <input type="number" id="level" placeholder="مثال: 100" value="${api.params.level}">
+                    
+                    <label for="avatarId" style="margin-top: 15px;"><i class="fas fa-user-circle"></i> معرف الصورة الرمزية:</label>
+                    <input type="text" id="avatarId" placeholder="مثال: 902000325" value="${api.params.avatarId}">
+                    
+                    <label for="bannerId" style="margin-top: 15px;"><i class="fas fa-flag"></i> معرف البانر:</label>
+                    <input type="text" id="bannerId" placeholder="مثال: 901000136" value="${api.params.bannerId}">
+                `;
+            } else if (appState.currentApi === 'generateJWT') {
+                extraFieldsDiv.innerHTML = `
+                    <label for="uid"><i class="fas fa-user"></i> المعرف (UID):</label>
+                    <input type="text" id="uid" placeholder="أدخل المعرف" value="${appState.playerId || ''}">
+                    
+                    <label for="password" style="margin-top: 15px;"><i class="fas fa-lock"></i> كلمة المرور:</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور">
+                `;
+            }
+        }
+
+        // تنفيذ API المختار
+        async function executeApi() {
+            const api = apiConfig[appState.currentApi];
+            const playerId = appState.playerId;
+            
+            if (!playerId && !['generateBanner'].includes(appState.currentApi)) {
+                addToHistory('خطأ: يرجى إدخال معرف اللاعب أولاً', 'error');
+                showNotification('يرجى إدخال معرف اللاعب أولاً', 'error');
+                return;
+            }
+            
+            // تحديث واجهة المستخدم
+            runBtn.disabled = true;
+            runBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري المعالجة...';
+            
+            playerLoadingDiv.style.display = 'flex';
+            playerDataDiv.style.display = 'none';
+            bannerSection.style.display = 'none';
+            
+            try {
+                let url = '';
+                
+                // بناء URL بناءً على API المختار
+                switch(appState.currentApi) {
+                    case 'checkBanned':
+                        url = `${api.url}${encodeURIComponent(playerId)}`;
+                        break;
+                        
+                    case 'clanInfo':
+                        url = `${api.url}${encodeURIComponent(playerId)}`;
+                        break;
+                        
+                    case 'spamVip':
+                        url = `${api.url}${encodeURIComponent(playerId)}`;
+                        break;
+                        
+                    case 'stopSpam':
+                        url = `${api.url}${encodeURIComponent(playerId)}`;
+                        break;
+                        
+                    case 'generateBanner':
+                        const nickname = document.getElementById('nickname')?.value || api.params.nickname;
+                        const level = document.getElementById('level')?.value || api.params.level;
+                        const avatarId = document.getElementById('avatarId')?.value || api.params.avatarId;
+                        const bannerId = document.getElementById('bannerId')?.value || api.params.bannerId;
+                        
+                        url = `${api.url}?nickname=${encodeURIComponent(nickname)}&level=${encodeURIComponent(level)}&avatarId=${encodeURIComponent(avatarId)}&bannerId=${encodeURIComponent(bannerId)}`;
+                        break;
+                        
+                    case 'generateJWT':
+                        const uid = document.getElementById('uid')?.value || playerId;
+                        const password = document.getElementById('password')?.value;
+                        
+                        if (!password) {
+                            throw new Error('يرجى إدخال كلمة المرور');
+                        }
+                        
+                        url = `${api.url}?uid=${encodeURIComponent(uid)}&password=${encodeURIComponent(password)}`;
+                        break;
+                }
+                
+                addToHistory(`جاري إرسال طلب إلى ${api.name}...`, 'loading');
+                
+                // إرسال الطلب
+                const response = await fetch(url);
+                const contentType = response.headers.get('content-type');
+                
+                // معالجة الاستجابة
+                if (contentType && contentType.includes('image')) {
+                    // إذا كانت الاستجابة صورة (بانر)
+                    handleImageResponse(url, api);
+                } else {
+                    // إذا كانت الاستجابة نصية
+                    const responseText = await response.text();
+                    handleTextResponse(responseText, api, url);
+                }
+                
+                appState.successfulRequests++;
+                updatePlayerInfo();
+                
+            } catch (error) {
+                console.error('خطأ في تنفيذ API:', error);
+                addToHistory(`فشل: ${error.message}`, 'error');
+                showNotification(`فشل في تنفيذ API: ${error.message}`, 'error');
+                rawApiResponse.textContent = `خطأ: ${error.message}`;
+            } finally {
+                runBtn.disabled = false;
+                runBtn.innerHTML = '<i class="fas fa-play"></i> تشغيل API';
+            }
+        }
+
+        // معالجة الاستجابة النصية
+        function handleTextResponse(responseText, api, url) {
+            rawApiResponse.textContent = responseText;
+            
+            try {
+                const data = JSON.parse(responseText);
+                
+                // تحديث معلومات اللاعب بناءً على نوع API
+                switch(appState.currentApi) {
+                    case 'checkBanned':
+                        const isBanned = responseText.includes('true') || (data && data.banned === true);
+                        infoBannedStatus.textContent = isBanned ? 'محظور' : 'نشط';
+                        infoBannedStatus.className = isBanned ? 'info-value banned' : 'info-value active';
+                        break;
+                        
+                    case 'clanInfo':
+                        displayClanInfo(data);
+                        break;
+                        
+                    case 'spamVip':
+                        infoSpamStatus.textContent = 'نشط (سبام VIP)';
+                        infoSpamStatus.className = 'info-value active';
+                        break;
+                        
+                    case 'stopSpam':
+                        infoSpamStatus.textContent = 'متوقف';
+                        infoSpamStatus.className = 'info-value';
+                        break;
+                        
+                    case 'generateJWT':
+                        infoJWT.textContent = data.token ? data.token.substring(0, 30) + '...' : 'غير متوفر';
+                        break;
+                }
+                
+                addToHistory(`نجاح: ${api.name} - ${JSON.stringify(data).substring(0, 50)}...`, 'success');
+                showNotification(`تم تنفيذ ${api.name} بنجاح`, 'success');
+                
+            } catch (e) {
+                // إذا لم يكن الناتج JSON
+                addToHistory(`نجاح: ${api.name} - ${responseText.substring(0, 50)}...`, 'success');
+                showNotification(`تم تنفيذ ${api.name} بنجاح`, 'success');
+                
+                // تحديث حالة الحظر إذا كان API فحص الحظر
+                if (appState.currentApi === 'checkBanned') {
+                    const isBanned = responseText.includes('true');
+                    infoBannedStatus.textContent = isBanned ? 'محظور' : 'نشط';
+                    infoBannedStatus.className = isBanned ? 'info-value banned' : 'info-value active';
+                }
+            }
+            
+            playerLoadingDiv.style.display = 'none';
+            playerDataDiv.style.display = 'block';
+        }
+
+        // معالجة الاستجابة كصورة (بانر)
+        function handleImageResponse(url, api) {
+            rawApiResponse.textContent = `تم إنشاء صورة بانر بنجاح\nURL: ${url}`;
+            
+            // عرض البانر
+            playerBanner.src = url;
+            bannerSection.style.display = 'block';
+            
+            addToHistory(`نجاح: ${api.name} - تم إنشاء بانر`, 'success');
+            showNotification(`تم إنشاء البانر بنجاح`, 'success');
+            
+            playerLoadingDiv.style.display = 'none';
+            playerDataDiv.style.display = 'block';
+        }
+
+        // عرض معلومات العشيرة
+        function displayClanInfo(data) {
+            clanLoadingDiv.style.display = 'none';
+            clanDataDiv.style.display = 'block';
+            
+            let html = '<div class="info-section">';
+            html += '<h3><i class="fas fa-info-circle"></i> معلومات العشيرة الأساسية</h3>';
+            html += '<div class="info-grid">';
+            
+            if (data && typeof data === 'object') {
+                for (const [key, value] of Object.entries(data)) {
+                    html += `
+                        <div class="info-item">
+                            <div class="info-label">${key}</div>
+                            <div class="info-value">${typeof value === 'object' ? JSON.stringify(value) : value}</div>
+                        </div>
+                    `;
+                }
+            } else {
+                html += `<div class="info-item"><div class="info-value">${data}</div></div>`;
+            }
+            
+            html += '</div></div>';
+            clanDataDiv.innerHTML = html;
+            
+            // تحديث معلومات العشيرة في لوحة معلومات اللاعب
+            if (data && data.name) infoClanName.textContent = data.name;
+            if (data && data.id) infoClanId.textContent = data.id;
+            if (data && data.description) infoClanDescription.textContent = data.description;
+            if (data && data.members) infoClanMembers.textContent = Array.isArray(data.members) ? data.members.length : data.members;
+        }
+
+        // تحديث معلومات اللاعب
+        function updatePlayerInfo() {
+            infoPlayerId.textContent = appState.playerId || '-';
+            infoRequestsCount.textContent = appState.successfulRequests;
+            infoLastRequest.textContent = new Date().toLocaleString('ar-SA');
+            
+            // إذا كان معرف اللاعب يحتوي على أرقام فقط، افترض أنه معرف عشيرة أيضاً
+            if (/^\d+$/.test(appState.playerId)) {
+                infoClanId.textContent = appState.playerId;
+            }
+        }
+
+        // إضافة إلى سجل الطلبات
+        function addToHistory(message, type = 'info') {
+            const time = new Date().toLocaleTimeString('ar-SA');
+            const typeClass = type === 'error' ? 'log-error' : (type === 'success' ? 'log-success' : '');
+            
+            const logItem = document.createElement('div');
+            logItem.className = `log-item ${typeClass}`;
+            logItem.innerHTML = `<span class="log-time">${time}</span> - ${message}`;
+            
+            historyList.prepend(logItem);
+            
+            // حفظ في حالة التطبيق
+            appState.apiHistory.unshift({time, message, type});
+            
+            // حفظ في التخزين المحلي
+            localStorage.setItem('gameCenterApiHistory', JSON.stringify(appState.apiHistory.slice(0, 20)));
+        }
+
+        // عرض إشعار
+        function showNotification(message, type = 'info') {
+            // يمكن إضافة مكتبة إشعارات هنا
+            console.log(`${type.toUpperCase()}: ${message}`);
+        }
+
+        // تحديث واجهة المستخدم
+        function updateUI() {
+            updateExtraFields();
+            updatePlayerInfo();
+            
+            // تحميل سجل الطلبات من التخزين المحلي
+            const savedHistory = localStorage.getItem('gameCenterApiHistory');
+            if (savedHistory) {
+                appState.apiHistory = JSON.parse(savedHistory);
+                appState.apiHistory.forEach(item => {
+                    const logItem = document.createElement('div');
+                    logItem.className = `log-item ${item.type === 'error' ? 'log-error' : (item.type === 'success' ? 'log-success' : '')}`;
+                    logItem.innerHTML = `<span class="log-time">${item.time}</span> - ${item.message}`;
+                    historyList.appendChild(logItem);
+                });
+            }
+            
+            // تحديث عدد الطلبات الناجحة
+            appState.successfulRequests = appState.apiHistory.filter(item => item.type === 'success').length;
+            infoRequestsCount.textContent = appState.successfulRequests;
+        }
+
+        // تشغيل التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
